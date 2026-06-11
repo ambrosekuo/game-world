@@ -1,0 +1,49 @@
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #0b65c8;
+}
+
+.scene > *:not(.foreground) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.clouds {
+  z-index: 1;
+  object-fit: cover;
+}
+
+.background {
+  z-index: 2;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.midground {
+  z-index: 4;
+  object-fit: cover;
+  object-position: bottom center;
+  pointer-events: none;
+}
+
+.scene-content {
+  z-index: 5;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 2rem;
+  pointer-events: none;
+}
+
+.scene-content > * {
+  pointer-events: auto;
+}

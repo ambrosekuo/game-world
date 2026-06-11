@@ -33,6 +33,19 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# local asset staging (before GCS upload)
+/asset-drop/*
+!/asset-drop/README.md
+!/asset-drop/images/
+!/asset-drop/videos/
+!/asset-drop/static/
+/asset-drop/images/*
+!/asset-drop/images/.gitkeep
+/asset-drop/videos/*
+!/asset-drop/videos/.gitkeep
+/asset-drop/static/*
+!/asset-drop/static/.gitkeep
+
 # vercel
 .vercel
 

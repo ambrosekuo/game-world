@@ -1,0 +1,20 @@
+.midground-trees {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.midground-tree {
+  position: absolute;
+  bottom: 7%;
+  height: var(--tree-height);
+  width: calc(var(--tree-height) * 410 / 418);
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+}
+
+.midground-tree--flip {
+  transform: scaleX(-1);
+}
