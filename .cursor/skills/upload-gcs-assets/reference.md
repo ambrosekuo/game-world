@@ -40,6 +40,18 @@ gcloud storage buckets add-iam-policy-binding gs://game-world-static-90293504292
   --role=roles/storage.objectViewer
 ```
 
+## CORS (required for canvas / Spritesheet chroma key)
+
+Cross-origin images used with `canvas.getImageData()` need CORS. Config lives in `scripts/gcs-cors.json`. Apply or update with:
+
+```bash
+gcloud storage buckets update gs://game-world-static-902935042923 \
+  --cors-file=scripts/gcs-cors.json \
+  --project=mimetic-slate-235301
+```
+
+Spritesheet sets `image.crossOrigin = "anonymous"` before loading.
+
 ## Create bucket (one-time, already done)
 
 Only if setting up a fresh environment — use a non-ComeForHealth project with billing enabled:

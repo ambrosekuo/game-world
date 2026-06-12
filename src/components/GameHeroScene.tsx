@@ -1,7 +1,6 @@
-import "./GameHeroScene.css";
-import { CloudVideo } from "@/components/CloudVideo";
 import { ForegroundGrass } from "@/components/ForegroundGrass";
 import { MidgroundTrees } from "@/components/MidgroundTrees";
+import { SceneShell } from "@/components/SceneShell";
 import { assetUrl } from "@/lib/assets";
 
 export const GRASS_VARIANTS = {
@@ -21,26 +20,16 @@ export function GameHeroScene({
   children,
 }: GameHeroSceneProps) {
   return (
-    <section className="scene">
-      <CloudVideo />
+    <SceneShell>
+      <div className="scene-drop scene-drop--midground">
+        <MidgroundTrees />
+      </div>
 
-      <img
-        className="background"
-        src={assetUrl("/images/background-mountains.png")}
-        alt=""
-      />
-
-      <img
-        className="midground"
-        src={assetUrl("/images/midground-hills-trees.png")}
-        alt=""
-      />
-
-      <MidgroundTrees />
-
-      <ForegroundGrass src={assetUrl(GRASS_VARIANTS[grass])} />
+      <div className="scene-drop scene-drop--foreground">
+        <ForegroundGrass src={assetUrl(GRASS_VARIANTS[grass])} />
+      </div>
 
       {children ? <div className="scene-content">{children}</div> : null}
-    </section>
+    </SceneShell>
   );
 }

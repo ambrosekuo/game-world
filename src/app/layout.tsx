@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Game World",
-  description: "A layered fantasy game world hero scene",
+  title: "Pulse Web Studio — Websites that breathe",
+  description:
+    "Interactive brand experiences with motion, storytelling, and frontend craft — websites that feel alive.",
 };
 
 export default function RootLayout({

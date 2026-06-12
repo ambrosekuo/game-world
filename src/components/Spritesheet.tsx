@@ -1,5 +1,6 @@
 "use client";
 
+import { isProxiedAssetUrl } from "@/lib/assets";
 import { useEffect, useRef, useState } from "react";
 import "./Spritesheet.css";
 
@@ -17,6 +18,11 @@ export type SpritesheetProps = {
   /** Treat near-black pixels as transparent (for JPEG exports without alpha). */
   chromaKey?: boolean;
   chromaKeyThreshold?: number;
+  /** Frame to display when playback is paused. */
+  idleFrame?: number;
+  /** Increment to play once from frame 0 (requires `loop={false}`). */
+  playToken?: number;
+  onPlaybackComplete?: () => void;
   className?: string;
   alt?: string;
   style?: React.CSSProperties;
@@ -33,6 +39,9 @@ export function Spritesheet({
   loop = true,
   chromaKey = true,
   chromaKeyThreshold = 40,
+  idleFrame = 0,
+  playToken = 0,
+  onPlaybackComplete,
   className = "",
   alt = "",
   style,
@@ -42,10 +51,21 @@ export function Spritesheet({
   const [frame, setFrame] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
-  const isPlaying = playOnHover ? isHovering : autoPlay;
+  const [isOneShotPlaying, setIsOneShotPlaying] = useState(false);
+  const isPlaying = playOnHover
+    ? isHovering
+    : autoPlay || isOneShotPlaying;
 
   useEffect(() => {
     const image = new Image();
+    const isCrossOrigin =
+      src.startsWith("http") &&
+      !src.startsWith(window.location.origin) &&
+      !isProxiedAssetUrl(src);
+
+    if (isCrossOrigin) {
+      image.crossOrigin = "anonymous";
+    }
     image.src = src;
 
     const handleLoad = () => {
@@ -78,6 +98,32 @@ export function Spritesheet({
   }, [isPlaying, frameCount, fps, loop]);
 
   useEffect(() => {
+    if (!playToken) {
+      return;
+    }
+
+    setFrame(0);
+    setIsOneShotPlaying(true);
+  }, [playToken]);
+
+  useEffect(() => {
+    if (!isOneShotPlaying || loop) {
+      return;
+    }
+
+    if (frame >= frameCount - 1) {
+      setIsOneShotPlaying(false);
+      onPlaybackComplete?.();
+    }
+  }, [frame, frameCount, isOneShotPlaying, loop, onPlaybackComplete]);
+
+  useEffect(() => {
+    if (!autoPlay && !playOnHover && !isOneShotPlaying) {
+      setFrame(idleFrame);
+    }
+  }, [autoPlay, playOnHover, idleFrame, isOneShotPlaying]);
+
+  useEffect(() => {
     const canvas = canvasRef.current;
     const image = imageRef.current;
     if (!canvas || !image || !isLoaded) return;
@@ -108,7 +154,14 @@ export function Spritesheet({
 
     if (!chromaKey) return;
 
-    const { data } = context.getImageData(0, 0, frameWidth, frameHeight);
+    let imageData: ImageData;
+    try {
+      imageData = context.getImageData(0, 0, frameWidth, frameHeight);
+    } catch {
+      return;
+    }
+
+    const { data } = imageData;
 
     for (let index = 0; index < data.length; index += 4) {
       const red = data[index];
@@ -124,12 +177,8 @@ export function Spritesheet({
       }
     }
 
-    context.putImageData(
-      new ImageData(data, frameWidth, frameHeight),
-      0,
-      0,
-    );
-  }, [frame, columns, rows, isLoaded, chromaKey, chromaKeyThreshold]);
+    context.putImageData(imageData, 0, 0);
+  }, [frame, columns, rows, isLoaded, chromaKey, chromaKeyThreshold, src]);
 
   return (
     <canvas
@@ -138,6 +187,8 @@ export function Spritesheet({
       style={style}
       role="img"
       aria-label={alt}
+      draggable={false}
+      onDragStart={(event) => event.preventDefault()}
       onMouseEnter={playOnHover ? () => setIsHovering(true) : undefined}
       onMouseLeave={
         playOnHover

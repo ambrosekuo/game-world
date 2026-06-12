@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { assetUrl } from "@/lib/assets";
+import "./CloudVideo.css";
 
 type CloudVideoProps = {
   src?: string;
@@ -41,6 +42,7 @@ export function CloudVideo({
       muted
       loop
       playsInline
+      draggable={false}
     />
   );
 }

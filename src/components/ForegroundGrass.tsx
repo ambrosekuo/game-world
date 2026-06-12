@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ForegroundDust } from "@/components/ForegroundDust";
 import "./ForegroundGrass.css";
 import { assetUrl } from "@/lib/assets";
+import { useGrassDustImpact } from "@/hooks/useGrassDustImpact";
 
 const DEFAULT_HOVER_VIDEO = "/videos/grass-growing.mp4";
 const STOP_AT_PROGRESS = 0.4;
@@ -69,6 +71,7 @@ function GrassTile({ src, hoverVideoSrc }: GrassTileProps) {
       className="foreground-tile-wrap"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onDragStart={(event) => event.preventDefault()}
     >
       <img className="foreground-tile" src={src} alt="" draggable={false} />
       <video
@@ -96,6 +99,7 @@ export function ForegroundGrass({
 }: ForegroundGrassProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [tileCount, setTileCount] = useState(0);
+  const { playKey, isPlaying } = useGrassDustImpact();
 
   useEffect(() => {
     const container = containerRef.current;
@@ -122,6 +126,7 @@ export function ForegroundGrass({
       {Array.from({ length: tileCount }, (_, index) => (
         <GrassTile key={index} src={src} hoverVideoSrc={hoverVideoSrc} />
       ))}
+      <ForegroundDust playKey={playKey} isPlaying={isPlaying} />
     </div>
   );
 }

@@ -3,16 +3,32 @@
   pointer-events: none;
 }
 
-.midground-tree {
+.midground-tree-wrap {
   position: absolute;
   bottom: 7%;
   height: var(--tree-height);
   width: calc(var(--tree-height) * 410 / 418);
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.midground-tree-landing {
+  z-index: 2;
+}
+
+.midground-tree {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
   object-fit: contain;
   object-position: bottom center;
   pointer-events: auto;
   cursor: pointer;
   user-select: none;
+  -webkit-user-select: none;
 }
 
 .midground-tree--flip {

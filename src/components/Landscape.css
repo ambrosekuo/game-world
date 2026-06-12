@@ -1,0 +1,13 @@
+.landscape {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+}
+
+.landscape-hero {
+  position: relative;
+  height: 100dvh;
+  min-height: 100dvh;
+  width: 100%;
+}

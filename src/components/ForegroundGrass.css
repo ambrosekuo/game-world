@@ -9,13 +9,18 @@
   height: 14.7%;
   display: flex;
   align-items: flex-end;
-  overflow: hidden;
+  overflow: visible;
+  pointer-events: none;
 }
 
 .foreground-tile-wrap {
   position: relative;
   height: 100%;
   flex-shrink: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .foreground-tile {
@@ -24,6 +29,10 @@
   width: auto;
   object-fit: contain;
   object-position: bottom center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
 }
 
 
@@ -34,8 +43,12 @@
   height: 100%;
   object-fit: contain;
   object-position: bottom center;
-  opacity: 0;
   pointer-events: none;
+}
+
+.foreground-tile-video {
+  opacity: 0;
+  z-index: 2;
   transition: opacity 0.15s ease;
 }
 

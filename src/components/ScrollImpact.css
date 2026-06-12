@@ -1,0 +1,39 @@
+.landscape.landscape--drop-impact,
+.landscape-hero.landscape-hero--drop-impact,
+.scene.scene--drop-impact {
+  overflow: visible !important;
+}
+
+.scene-drop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.scene-drop--midground {
+  inset: 0;
+  height: 100%;
+  z-index: 4;
+}
+
+.scene-drop--midground .midground-trees {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-drop--foreground {
+  bottom: 0;
+  height: 14.7%;
+  z-index: 3;
+  overflow: visible;
+}
+
+.scene-drop--foreground .foreground {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+}
